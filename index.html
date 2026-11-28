@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Acompanhe a hora atual em diferentes cidades e fusos horários.">
+  <title>Relógio mundial — NIHONGO</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101827;--panel:#192335;--panel2:#202d41;--line:#304057;--text:#f4f6fb;--muted:#a9b5c7;--mint:#a8e6cf;--gold:#edc77b;--danger:#ffaaa8}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#2a3e54 0,transparent 58%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,select{font:inherit}.shell{width:min(1100px,100% - 40px);margin:auto;padding:48px 0 56px}.header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:32px}.eyebrow{color:var(--mint);font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.header h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:8px 0}.header p{color:var(--muted);margin:0;line-height:1.55}.utc{padding:10px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;white-space:nowrap}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:26px 0 15px}.toolbar h2{font-size:16px;margin:0}.controls{display:flex;align-items:center;gap:9px}.select-wrap{position:relative}.select-wrap:before{content:"＋";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--mint);pointer-events:none}.select-wrap select{appearance:none;min-width:220px;padding:11px 36px 11px 36px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.select-wrap:after{content:"⌄";position:absolute;right:13px;top:8px;color:var(--muted);pointer-events:none}.toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap}.toggle input{accent-color:var(--mint);width:16px;height:16px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.clock{position:relative;min-width:0;padding:22px 23px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 60%),var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.13);overflow:hidden}.clock.local{border-color:#5a826f;background:linear-gradient(145deg,rgba(168,230,207,.09),transparent 70%),var(--panel)}.clock-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.city{font-size:17px;font-weight:700;letter-spacing:.01em}.zone{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.remove{border:0;background:transparent;color:#8290a4;font-size:21px;line-height:1;padding:2px 4px;cursor:pointer}.remove:hover{color:var(--danger)}.time{font-variant-numeric:tabular-nums;font-size:clamp(38px,6vw,58px);font-weight:550;letter-spacing:-.055em;line-height:1.12;margin:24px 0 9px;white-space:nowrap}.seconds{color:var(--mint)}.clock-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.offset{color:var(--gold);font-variant-numeric:tabular-nums}.empty{grid-column:1/-1;color:var(--muted);padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px}.footer{margin-top:26px;text-align:center;color:#8390a3;font-size:12px}.footer span{color:var(--mint)}
+    @media(max-width:680px){.shell{width:min(100% - 28px,520px);padding-top:30px}.header{display:block}.utc{display:inline-block;margin-top:18px}.toolbar{align-items:flex-start;flex-direction:column}.controls{width:100%;justify-content:space-between;flex-wrap:wrap}.select-wrap{flex:1}.select-wrap select{width:100%;min-width:0}.grid{grid-template-columns:1fr}.clock{padding:20px}.time{font-size:clamp(45px,12vw,60px)}}
+    @media(max-width:380px){.controls{align-items:flex-start;flex-direction:column}.select-wrap{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div><div class="eyebrow">NIHONGO · relógio mundial</div><h1>Que horas são?</h1><p>Acompanhe o horário local e compare diferentes fusos em tempo real.</p></div>
+      <div class="utc" id="utcClock" aria-live="off">UTC · --:--:--</div>
+    </header>
+    <section aria-labelledby="clocksHeading">
+      <div class="toolbar"><h2 id="clocksHeading">Horários pelo mundo</h2><div class="controls">
+        <label class="select-wrap"><span class="visually-hidden" hidden>Adicionar fuso horário</span><select id="zoneSelect" aria-label="Adicionar uma cidade ou fuso horário"><option value="">Adicionar cidade…</option></select></label>
+        <label class="toggle"><input id="formatToggle" type="checkbox"> Formato 24 horas</label>
+      </div></div>
+      <div class="grid" id="clockGrid" aria-live="polite"></div>
+    </section>
+    <footer class="footer">Os horários são calculados no seu dispositivo usando a base de fusos horários <span>Intl</span>.</footer>
+  </main>
+<script>
+(() => {
+  const grid = document.getElementById('clockGrid');
+  const select = document.getElementById('zoneSelect');
+  const toggle = document.getElementById('formatToggle');
+  const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const defaultZones = [localZone, 'Asia/Tokyo', 'America/Sao_Paulo', 'Europe/Lisbon'];
+  let zones = [...new Set(defaultZones)].map((zone, index) => ({ zone, local: index === 0 }));
+  let use24Hour = false;
+
+  function cityName(zone) {
+    const city = zone.split('/').pop().replaceAll('_', ' ');
+    const aliases = { 'Sao Paulo': 'São Paulo', 'New York': 'Nova York', 'Los Angeles': 'Los Angeles', 'Kolkata': 'Calcutá' };
+    return aliases[city] || city;
+  }
+  function getOffset(zone, date) {
+    try { return new Intl.DateTimeFormat('pt-BR', { timeZone: zone, timeZoneName: 'shortOffset' }).formatToParts(date).find(part => part.type === 'timeZoneName')?.value || ''; }
+    catch { return ''; }
+  }
+  function populateTimeZones() {
+    let available;
+    try { available = Intl.supportedValuesOf('timeZone'); }
+    catch { available = ['Africa/Cairo','America/Anchorage','America/Argentina/Buenos_Aires','America/Chicago','America/Denver','America/Los_Angeles','America/Mexico_City','America/New_York','America/Sao_Paulo','Asia/Dubai','Asia/Kolkata','Asia/Seoul','Asia/Shanghai','Asia/Tokyo','Australia/Sydney','Europe/Berlin','Europe/Lisbon','Europe/London','Pacific/Auckland','UTC']; }
+    [...new Set([...available, localZone])].sort((a,b) => cityName(a).localeCompare(cityName(b), 'pt-BR')).forEach(zone => {
+      if (zones.some(item => item.zone === zone)) return;
+      const option = document.createElement('option'); option.value = zone; option.textContent = `${cityName(zone)} · ${zone.replaceAll('_',' ')}`; select.append(option);
+    });
+  }
+  function render() {
+    const now = new Date();
+    document.getElementById('utcClock').textContent = `UTC · ${new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now)}`;
+    grid.replaceChildren();
+    if (!zones.length) { const empty=document.createElement('div'); empty.className='empty'; empty.textContent='Nenhum fuso horário adicionado. Escolha uma cidade acima para começar.'; grid.append(empty); return; }
+    zones.forEach(({zone,local}, index) => {
+      const card = document.createElement('article'); card.className = `clock${local?' local':''}`;
+      const top = document.createElement('div'); top.className='clock-top';
+      const title = document.createElement('div');
+      const name=document.createElement('div');name.className='city';name.textContent=local?`${cityName(zone)} · Seu horário`:cityName(zone);
+      const zoneName=document.createElement('div');zoneName.className='zone';zoneName.textContent=zone.replaceAll('_',' ');
+      title.append(name,zoneName);top.append(title);
+      if (!local) { const remove=document.createElement('button');remove.className='remove';remove.type='button';remove.textContent='×';remove.setAttribute('aria-label',`Remover ${cityName(zone)}`);remove.addEventListener('click',()=>{zones.splice(index,1);render()});top.append(remove); }
+      const time=document.createElement('div');time.className='time';time.setAttribute('aria-label',new Intl.DateTimeFormat('pt-BR',{timeZone:zone,dateStyle:'full',timeStyle:'long'}).format(now));
+      const timeText=new Intl.DateTimeFormat('pt-BR',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:use24Hour?'h23':'h12'}).format(now);
+      const seconds=new Intl.DateTimeFormat('pt-BR',{timeZone:zone,second:'2-digit'}).format(now);
+      time.append(document.createTextNode(timeText),Object.assign(document.createElement('span'),{className:'seconds',textContent:`:${seconds}` }));
+      const bottom=document.createElement('div');bottom.className='clock-bottom';
+      const date=document.createElement('span');date.textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:zone,weekday:'long',day:'2-digit',month:'long'}).format(now);
+      const offset=document.createElement('span');offset.className='offset';offset.textContent=getOffset(zone,now);
+      bottom.append(date,offset);card.append(top,time,bottom);grid.append(card);
+    });
+  }
+  select.addEventListener('change', () => {
+    const zone=select.value;if(!zone)return;
+    if(!zones.some(item=>item.zone===zone))zones.push({zone,local:false});
+    select.value='';render();
+  });
+  toggle.addEventListener('change',()=>{use24Hour=toggle.checked;render()});
+  populateTimeZones();render();setInterval(render,1000);
+})();
+</script>
+</body>
+</html>
