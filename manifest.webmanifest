@@ -1,0 +1,9 @@
+{
+  "name": "NIHONGO 日本語",
+  "short_name": "NIHONGO",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4eb",
+  "theme_color": "#173f35",
+  "description": "Estudo de língua e cultura japonesa."
+}

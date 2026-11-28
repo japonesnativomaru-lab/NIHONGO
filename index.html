@@ -3,93 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Acompanhe a hora atual em diferentes cidades e fusos horários.">
-  <title>Relógio mundial — NIHONGO</title>
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="NIHONGO — estudo de língua e cultura japonesa.">
+  <title>NIHONGO 日本語</title>
+  <link rel="manifest" href="/manifest.webmanifest">
   <style>
-    :root{color-scheme:dark;--bg:#101827;--panel:#192335;--panel2:#202d41;--line:#304057;--text:#f4f6fb;--muted:#a9b5c7;--mint:#a8e6cf;--gold:#edc77b;--danger:#ffaaa8}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#2a3e54 0,transparent 58%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    button,select{font:inherit}.shell{width:min(1100px,100% - 40px);margin:auto;padding:48px 0 56px}.header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:32px}.eyebrow{color:var(--mint);font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.header h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:8px 0}.header p{color:var(--muted);margin:0;line-height:1.55}.utc{padding:10px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;white-space:nowrap}
-    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:26px 0 15px}.toolbar h2{font-size:16px;margin:0}.controls{display:flex;align-items:center;gap:9px}.select-wrap{position:relative}.select-wrap:before{content:"＋";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--mint);pointer-events:none}.select-wrap select{appearance:none;min-width:220px;padding:11px 36px 11px 36px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.select-wrap:after{content:"⌄";position:absolute;right:13px;top:8px;color:var(--muted);pointer-events:none}.toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap}.toggle input{accent-color:var(--mint);width:16px;height:16px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.clock{position:relative;min-width:0;padding:22px 23px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 60%),var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.13);overflow:hidden}.clock.local{border-color:#5a826f;background:linear-gradient(145deg,rgba(168,230,207,.09),transparent 70%),var(--panel)}.clock-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.city{font-size:17px;font-weight:700;letter-spacing:.01em}.zone{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.remove{border:0;background:transparent;color:#8290a4;font-size:21px;line-height:1;padding:2px 4px;cursor:pointer}.remove:hover{color:var(--danger)}.time{font-variant-numeric:tabular-nums;font-size:clamp(38px,6vw,58px);font-weight:550;letter-spacing:-.055em;line-height:1.12;margin:24px 0 9px;white-space:nowrap}.seconds{color:var(--mint)}.clock-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.offset{color:var(--gold);font-variant-numeric:tabular-nums}.empty{grid-column:1/-1;color:var(--muted);padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px}.footer{margin-top:26px;text-align:center;color:#8390a3;font-size:12px}.footer span{color:var(--mint)}
-    @media(max-width:680px){.shell{width:min(100% - 28px,520px);padding-top:30px}.header{display:block}.utc{display:inline-block;margin-top:18px}.toolbar{align-items:flex-start;flex-direction:column}.controls{width:100%;justify-content:space-between;flex-wrap:wrap}.select-wrap{flex:1}.select-wrap select{width:100%;min-width:0}.grid{grid-template-columns:1fr}.clock{padding:20px}.time{font-size:clamp(45px,12vw,60px)}}
-    @media(max-width:380px){.controls{align-items:flex-start;flex-direction:column}.select-wrap{width:100%}}
+    :root{--green:#173f35;--green2:#245b4b;--cream:#f7f4eb;--paper:#fffdf8;--gold:#b89453;--ink:#24312c;--muted:#718078;--line:#e8e2d5;--shadow:0 10px 30px rgba(29,54,44,.08)}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    .top{background:var(--green);color:#fff;padding:22px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid #c9ad75;border-radius:12px;display:grid;place-items:center;color:#f1dfb8;font-family:serif;font-size:27px}.brand strong{letter-spacing:3px;font-size:16px}.brand small{display:block;color:#d4dfd8;font-size:11px;letter-spacing:1.5px;margin-top:3px}
+    .top button{border:1px solid #668276;color:white;background:transparent;border-radius:999px;padding:9px 14px}
+    .wrap{max-width:1120px;margin:auto;padding:26px 20px 60px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:8px 0 24px}.eyebrow{color:var(--gold);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase}.welcome h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,42px);font-weight:500;margin:8px 0}.welcome p{color:var(--muted);margin:0;line-height:1.5}.date{font-size:12px;color:var(--muted);white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.hero{grid-column:span 8;background:var(--green);color:white;min-height:205px;position:relative;overflow:hidden}.hero:after{content:"学";position:absolute;right:22px;bottom:-38px;font-family:serif;font-size:190px;color:rgba(255,255,255,.07)}.hero h2{font:500 28px Georgia,serif;margin:10px 0}.hero p{max-width:440px;color:#d9e4dc;line-height:1.6}.pill{display:inline-block;border:1px solid #6f9181;border-radius:999px;padding:6px 10px;font-size:11px;color:#e5d2a7;letter-spacing:1px}.hero button,.primary{background:var(--gold);border:0;color:#172f27;border-radius:10px;padding:11px 16px;font-weight:700;margin-top:8px}
+    .daily{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between}.daily .kanji{font:82px Georgia,serif;color:var(--green);line-height:1}.meaning{color:var(--muted);font-size:13px}.section-title{font:500 22px Georgia,serif;margin:28px 0 14px}.tile{grid-column:span 3;min-height:135px;cursor:pointer;transition:.2s}.tile:hover{transform:translateY(-2px);border-color:#c7b17e}.tile .ico{font-size:23px}.tile h3{font-size:15px;margin:14px 0 5px}.tile p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+    .panel{display:none}.panel.active{display:block}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 20px}.nav button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13px}.nav button.active{background:var(--green);color:white;border-color:var(--green)}
+    .list{display:grid;gap:12px}.item{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}.item h3{margin:0 0 5px;font-size:15px}.item p{margin:0;color:var(--muted);font-size:13px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--green2);background:#eaf0e9;border-radius:99px;padding:6px 9px;white-space:nowrap}
+    .study-card{max-width:700px;margin:auto;text-align:center;padding:28px}.study-card .big{font:70px Georgia,serif;color:var(--green)}.study-card h2{font:500 25px Georgia,serif}.study-card p{color:var(--muted);line-height:1.6}.answer{background:#f1eee5;border-radius:12px;padding:14px;margin:16px 0;display:none}.quiz-options{display:grid;gap:9px;margin:18px 0}.quiz-options button{padding:13px;border:1px solid var(--line);background:white;border-radius:10px;text-align:left}.quiz-options button:hover{border-color:var(--gold)}
+    .form{display:grid;gap:12px;max-width:620px}.form input,.form textarea,.form select{width:100%;border:1px solid var(--line);background:white;border-radius:10px;padding:12px}.form textarea{min-height:100px}.note{font-size:12px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#89948d;font-size:11px;margin-top:38px}
+    @media(max-width:720px){.hero,.daily{grid-column:span 12}.tile{grid-column:span 6}.welcome{align-items:start;flex-direction:column}.date{white-space:normal}}
+    @media(max-width:390px){.tile{grid-column:span 12}.top{padding:16px 18px}}
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="header">
-      <div><div class="eyebrow">NIHONGO · relógio mundial</div><h1>Que horas são?</h1><p>Acompanhe o horário local e compare diferentes fusos em tempo real.</p></div>
-      <div class="utc" id="utcClock" aria-live="off">UTC · --:--:--</div>
-    </header>
-    <section aria-labelledby="clocksHeading">
-      <div class="toolbar"><h2 id="clocksHeading">Horários pelo mundo</h2><div class="controls">
-        <label class="select-wrap"><span class="visually-hidden" hidden>Adicionar fuso horário</span><select id="zoneSelect" aria-label="Adicionar uma cidade ou fuso horário"><option value="">Adicionar cidade…</option></select></label>
-        <label class="toggle"><input id="formatToggle" type="checkbox"> Formato 24 horas</label>
-      </div></div>
-      <div class="grid" id="clockGrid" aria-live="polite"></div>
-    </section>
-    <footer class="footer">Os horários são calculados no seu dispositivo usando a base de fusos horários <span>Intl</span>.</footer>
-  </main>
-<script>
-(() => {
-  const grid = document.getElementById('clockGrid');
-  const select = document.getElementById('zoneSelect');
-  const toggle = document.getElementById('formatToggle');
-  const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  const defaultZones = [localZone, 'Asia/Tokyo', 'America/Sao_Paulo', 'Europe/Lisbon'];
-  let zones = [...new Set(defaultZones)].map((zone, index) => ({ zone, local: index === 0 }));
-  let use24Hour = false;
+<header class="top">
+  <div class="brand"><div class="mark">学</div><div><strong>NIHONGO</strong><small>日本語 · LÍNGUA E CULTURA</small></div></div>
+  <button id="installBtn" hidden>Adicionar à tela inicial</button>
+</header>
+<main class="wrap">
+  <section id="home" class="panel active">
+    <div class="welcome"><div><div class="eyebrow">Bem-vindo ao seu espaço de estudos</div><h1>Aprenda japonês com método.</h1><p>Um passo por dia. Uma nova descoberta a cada aula.</p></div><div class="date" id="today"></div></div>
+    <div class="grid">
+      <article class="card hero"><span class="pill">日本語 · SEU AMBIENTE DE APRENDIZAGEM</span><h2>日本語を学びましょう</h2><p>Explore vocabulário, kanji, gramática e cultura japonesa em uma jornada organizada por níveis.</p><button onclick="showPanel('lessons')">Começar a estudar</button></article>
+      <article class="card daily"><div><div class="eyebrow">Kanji em destaque</div><div class="kanji">学</div><h3>がく · まなぶ</h3><div class="meaning">Estudo · aprender</div></div><button class="primary" onclick="showPanel('kanji')">Estudar kanji</button></article>
+    </div>
+    <h2 class="section-title">Explore o NIHONGO</h2>
+    <div class="grid">
+      <article class="card tile" onclick="showPanel('lessons')"><div class="ico">📚</div><h3>Trilhas de estudo</h3><p>Conteúdo organizado por etapas e níveis.</p></article>
+      <article class="card tile" onclick="showPanel('vocab')"><div class="ico">あ</div><h3>Vocabulário</h3><p>Palavras e frases para o cotidiano.</p></article>
+      <article class="card tile" onclick="showPanel('kanji')"><div class="ico">字</div><h3>Kanji</h3><p>Leituras, significados e exemplos.</p></article>
+      <article class="card tile" onclick="showPanel('quiz')"><div class="ico">✎</div><h3>Praticar</h3><p>Questões de revisão e simulados.</p></article>
+      <article class="card tile" onclick="showPanel('culture')"><div class="ico">⛩</div><h3>Cultura japonesa</h3><p>História, costumes e sociedade.</p></article>
+      <article class="card tile" onclick="showPanel('library')"><div class="ico">▤</div><h3>Biblioteca</h3><p>Materiais e apostilas de estudo.</p></article>
+      <article class="card tile" onclick="showPanel('admin')"><div class="ico">⚙</div><h3>Área da professora</h3><p>Cadastro de conteúdos demonstrativos.</p></article>
+    </div>
+  </section>
 
-  function cityName(zone) {
-    const city = zone.split('/').pop().replaceAll('_', ' ');
-    const aliases = { 'Sao Paulo': 'São Paulo', 'New York': 'Nova York', 'Los Angeles': 'Los Angeles', 'Kolkata': 'Calcutá' };
-    return aliases[city] || city;
-  }
-  function getOffset(zone, date) {
-    try { return new Intl.DateTimeFormat('pt-BR', { timeZone: zone, timeZoneName: 'shortOffset' }).formatToParts(date).find(part => part.type === 'timeZoneName')?.value || ''; }
-    catch { return ''; }
-  }
-  function populateTimeZones() {
-    let available;
-    try { available = Intl.supportedValuesOf('timeZone'); }
-    catch { available = ['Africa/Cairo','America/Anchorage','America/Argentina/Buenos_Aires','America/Chicago','America/Denver','America/Los_Angeles','America/Mexico_City','America/New_York','America/Sao_Paulo','Asia/Dubai','Asia/Kolkata','Asia/Seoul','Asia/Shanghai','Asia/Tokyo','Australia/Sydney','Europe/Berlin','Europe/Lisbon','Europe/London','Pacific/Auckland','UTC']; }
-    [...new Set([...available, localZone])].sort((a,b) => cityName(a).localeCompare(cityName(b), 'pt-BR')).forEach(zone => {
-      if (zones.some(item => item.zone === zone)) return;
-      const option = document.createElement('option'); option.value = zone; option.textContent = `${cityName(zone)} · ${zone.replaceAll('_',' ')}`; select.append(option);
-    });
-  }
-  function render() {
-    const now = new Date();
-    document.getElementById('utcClock').textContent = `UTC · ${new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now)}`;
-    grid.replaceChildren();
-    if (!zones.length) { const empty=document.createElement('div'); empty.className='empty'; empty.textContent='Nenhum fuso horário adicionado. Escolha uma cidade acima para começar.'; grid.append(empty); return; }
-    zones.forEach(({zone,local}, index) => {
-      const card = document.createElement('article'); card.className = `clock${local?' local':''}`;
-      const top = document.createElement('div'); top.className='clock-top';
-      const title = document.createElement('div');
-      const name=document.createElement('div');name.className='city';name.textContent=local?`${cityName(zone)} · Seu horário`:cityName(zone);
-      const zoneName=document.createElement('div');zoneName.className='zone';zoneName.textContent=zone.replaceAll('_',' ');
-      title.append(name,zoneName);top.append(title);
-      if (!local) { const remove=document.createElement('button');remove.className='remove';remove.type='button';remove.textContent='×';remove.setAttribute('aria-label',`Remover ${cityName(zone)}`);remove.addEventListener('click',()=>{zones.splice(index,1);render()});top.append(remove); }
-      const time=document.createElement('div');time.className='time';time.setAttribute('aria-label',new Intl.DateTimeFormat('pt-BR',{timeZone:zone,dateStyle:'full',timeStyle:'long'}).format(now));
-      const timeText=new Intl.DateTimeFormat('pt-BR',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:use24Hour?'h23':'h12'}).format(now);
-      const seconds=new Intl.DateTimeFormat('pt-BR',{timeZone:zone,second:'2-digit'}).format(now);
-      time.append(document.createTextNode(timeText),Object.assign(document.createElement('span'),{className:'seconds',textContent:`:${seconds}` }));
-      const bottom=document.createElement('div');bottom.className='clock-bottom';
-      const date=document.createElement('span');date.textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:zone,weekday:'long',day:'2-digit',month:'long'}).format(now);
-      const offset=document.createElement('span');offset.className='offset';offset.textContent=getOffset(zone,now);
-      bottom.append(date,offset);card.append(top,time,bottom);grid.append(card);
-    });
-  }
-  select.addEventListener('change', () => {
-    const zone=select.value;if(!zone)return;
-    if(!zones.some(item=>item.zone===zone))zones.push({zone,local:false});
-    select.value='';render();
-  });
-  toggle.addEventListener('change',()=>{use24Hour=toggle.checked;render()});
-  populateTimeZones();render();setInterval(render,1000);
-})();
+  <section id="lessons" class="panel">
+    <div class="eyebrow">Percurso de aprendizagem</div><h1 class="section-title">Trilhas de estudo</h1>
+    <div class="nav"><button class="active" onclick="filterLessons('Todos',this)">Todos</button><button onclick="filterLessons('Iniciante',this)">Iniciante</button><button onclick="filterLessons('Intermediário',this)">Intermediário</button><button onclick="filterLessons('Avançado',this)">Avançado</button></div>
+    <div id="lessonList" class="list"></div>
+  </section>
+
+  <section id="kanji" class="panel"><div class="eyebrow">文字 · Escrita japonesa</div><h1 class="section-title">Kanji para estudar</h1><div id="kanjiList" class="list"></div></section>
+  <section id="vocab" class="panel"><div class="eyebrow">単語 · Palavras</div><h1 class="section-title">Vocabulário</h1><div id="vocabList" class="list"></div></section>
+  <section id="quiz" class="panel"><div class="eyebrow">練習 · Prática</div><h1 class="section-title">Revisão rápida</h1><div class="card study-card"><div class="big" id="qKanji">山</div><h2 id="qQuestion">Qual é o significado deste kanji?</h2><div class="quiz-options" id="options"></div><div class="answer" id="feedback"></div><button class="primary" onclick="nextQuestion()">Próxima questão</button><p class="note">Atividade demonstrativa. As questões ainda não registram notas em uma conta.</p></div></section>
+  <section id="culture" class="panel"><div class="eyebrow">日本文化 · Cultura</div><h1 class="section-title">Cultura japonesa</h1><div class="card"><h2>Aprender uma língua é conhecer uma cultura.</h2><p>Esta área reunirá conteúdos sobre história, costumes, festivais, geografia, arte e sociedade japonesa.</p><p class="note">Os artigos serão adicionados pela professora nas próximas etapas.</p></div></section>
+  <section id="library" class="panel"><div class="eyebrow">教材 · Materiais</div><h1 class="section-title">Biblioteca de materiais</h1><div class="card"><h2>Materiais didáticos</h2><p>Espaço reservado para apostilas, PDFs, folhas de exercícios e materiais complementares.</p><p class="note">O armazenamento e a restrição de acesso aos PDFs serão conectados ao banco de dados na próxima etapa.</p></div></section>
+  <section id="admin" class="panel"><div class="eyebrow">管理 · Administração</div><h1 class="section-title">Área da professora</h1><div class="card"><h2>Adicionar uma aula demonstrativa</h2><form class="form" id="lessonForm"><input id="lessonTitle" placeholder="Título da aula" required><select id="lessonLevel"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select><textarea id="lessonDesc" placeholder="Descrição breve" required></textarea><button class="primary" type="submit">Adicionar à lista</button></form><p class="note">Atenção: esta versão é apenas um protótipo. A área administrativa ainda não possui autenticação; não publique informações privadas nem use este formulário para dados de alunos. Os itens adicionados ficam somente neste navegador.</p></div></section>
+  <div class="footer">NIHONGO 日本語 · Plataforma de estudos de língua e cultura japonesa</div>
+</main>
+<script>
+const lessons=[
+ {title:"Primeiros contatos com a língua japonesa",level:"Iniciante",desc:"Hiragana, cumprimentos e expressões básicas."},
+ {title:"Apresentações e informações pessoais",level:"Iniciante",desc:"Como dizer seu nome, origem e ocupação."},
+ {title:"Rotina, dias da semana e horários",level:"Iniciante",desc:"Vocabulário e estruturas para falar do cotidiano."},
+ {title:"Leitura e compreensão de textos",level:"Intermediário",desc:"Estratégias de leitura e ampliação de vocabulário."},
+ {title:"Gramática em contexto",level:"Intermediário",desc:"Consolidação de estruturas e conectores."},
+ {title:"Compreensão e expressão avançadas",level:"Avançado",desc:"Textos autênticos, nuances e comunicação formal."}
+];
+const kanji=[["山","やま · サン","montanha"],["川","かわ · セン","rio"],["日","ひ · ニチ","sol; dia"],["月","つき · ゲツ","lua; mês"],["学","まなぶ · ガク","estudo; aprender"]];
+const vocab=[["こんにちは","konnichiwa","olá / boa tarde"],["ありがとう","arigatou","obrigado(a)"],["学生","がくせい · gakusei","estudante"],["先生","せんせい · sensei","professor(a)"],["日本語","にほんご · nihongo","língua japonesa"]];
+function el(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n}
+function renderLessons(filter="Todos"){const root=document.getElementById("lessonList");root.innerHTML="";lessons.filter(x=>filter==="Todos"||x.level===filter).forEach(x=>{const n=el("article","item",`<div><h3>${safe(x.title)}</h3><p>${safe(x.desc)}</p></div><span class="tag">${safe(x.level)}</span>`);root.append(n)})}
+function filterLessons(f,b){document.querySelectorAll("#lessons .nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderLessons(f)}
+function renderSimple(id,data){const root=document.getElementById(id);root.innerHTML="";data.forEach(x=>root.append(el("article","item",`<div><h3>${safe(x[0])}</h3><p>${safe(x[1])}</p></div><span class="tag">${safe(x[2])}</span>`)))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPanel(id){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+const questions=[{k:"山",q:"Qual é o significado deste kanji?",opts:["Montanha","Rio","Árvore"],a:"Montanha",why:"山 significa montanha. Uma leitura kun'yomi comum é やま (yama)."},
+{k:"川",q:"Qual é o significado deste kanji?",opts:["Sol","Rio","Lua"],a:"Rio",why:"川 significa rio. Uma leitura kun'yomi comum é かわ (kawa)."},
+{k:"日",q:"Qual é o significado deste kanji?",opts:["Dia; sol","Pessoa","Água"],a:"Dia; sol",why:"日 pode significar dia ou sol. Uma leitura comum é ひ (hi)."}];let qi=0;
+function nextQuestion(){qi=(qi+1)%questions.length;showQuestion()}
+function showQuestion(){const q=questions[qi];document.getElementById("qKanji").textContent=q.k;document.getElementById("qQuestion").textContent=q.q;document.getElementById("feedback").style.display="none";const o=document.getElementById("options");o.innerHTML="";q.opts.forEach(v=>{const b=el("button","",safe(v));b.onclick=()=>{const f=document.getElementById("feedback");f.style.display="block";f.textContent=(v===q.a?"Correto! ":"Ainda não. Resposta: "+q.a+". ")+q.why};o.append(b)})}
+document.getElementById("lessonForm").addEventListener("submit",e=>{e.preventDefault();lessons.unshift({title:document.getElementById("lessonTitle").value,level:document.getElementById("lessonLevel").value,desc:document.getElementById("lessonDesc").value});renderLessons();e.target.reset();alert("Aula adicionada neste navegador.")});
+document.getElementById("today").textContent=new Intl.DateTimeFormat("pt-BR",{dateStyle:"long"}).format(new Date());
+renderLessons();renderSimple("kanjiList",kanji);renderSimple("vocabList",vocab);showQuestion();
+let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{installPrompt.prompt();installPrompt=null;b.hidden=true}});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
